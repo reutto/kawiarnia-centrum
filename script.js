@@ -490,7 +490,7 @@
         </div>
         <p class="booking__info">
           <svg class="booking__info-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 10.8v5.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.1" fill="currentColor"/></svg>
-          <span>Większe przyjęcie, urodziny albo komunia? <a class="link-u booking__more" href="uslugi.html">Zobacz imprezy okolicznościowe →</a></span>
+          <span>Większe przyjęcie, urodziny albo spotkanie towarzyskie? <a class="link-u booking__more" href="uslugi.html">Zobacz imprezy okolicznościowe →</a></span>
         </p>
       </div>
 

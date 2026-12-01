@@ -1145,6 +1145,7 @@ body.is-locked .to-top { opacity: 0; visibility: hidden; }
 .dish__price, .dish__prices { margin-top: auto; padding-top: .9rem; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
 .dish__price { font-size: 1.05rem; color: var(--c-bone); }
 .dish__price--note { font-size: .95rem; }
+.dish__ask { margin-top: .3rem; font-size: .8rem; letter-spacing: .02em; color: var(--c-muted-light); }
 .dish__prices div { display: flex; justify-content: space-between; gap: 1rem; }
 .dish__prices div + div { margin-top: .2rem; }
 .dish__prices dt { font-weight: 400; color: var(--c-muted-light); }
@@ -1154,7 +1155,7 @@ body.is-locked .to-top { opacity: 0; visibility: hidden; }
   .dish__body { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; align-content: start; }
   .dish__name { grid-column: 1; grid-row: 1; }
   .dish__price { grid-column: 2; grid-row: 1; margin: 0; padding-top: .12rem; text-align: right; white-space: nowrap; }
-  .dish__desc, .dish__prices { grid-column: 1 / -1; }
+  .dish__desc, .dish__prices, .dish__ask { grid-column: 1 / -1; }
   .dish__prices { margin-top: .8rem; padding-top: .7rem; border-top: 1px solid var(--c-line-light); }
 }
 .menu-group { position: relative; }
