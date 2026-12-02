@@ -1117,6 +1117,9 @@ body.is-locked .to-top { opacity: 0; visibility: hidden; }
 }
 .menu-sec { margin-top: clamp(1.8rem, 4vw, 2.6rem); }
 .menu-group, .menu-sec { scroll-margin-top: calc(var(--header-h-scrolled) + var(--tabs-h, 100px) + .6rem); }
+.menu-sec__head { display: flex; align-items: center; gap: clamp(.9rem, 2vw, 1.2rem); }
+.menu-sec__head picture { flex: 0 0 auto; display: block; line-height: 0; }
+.menu-sec__brand { width: clamp(4.25rem, 3.6rem + 2.2vw, 5.25rem); height: auto; aspect-ratio: 1; padding: 3px; border-radius: 50%; background: var(--c-bone); }
 .menu-sec__title { font-family: var(--f-head); font-weight: 400; font-size: clamp(1.35rem, 1.1rem + .8vw, 1.75rem); line-height: 1.15; }
 .menu-sec__note { margin-top: .45rem; font-size: .95rem; color: var(--c-muted-light); }
 .menu-grid { display: grid; gap: clamp(.75rem, 1.4vw, 1rem); margin-top: clamp(1rem, 2vw, 1.3rem); }
