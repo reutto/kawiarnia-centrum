@@ -8,7 +8,6 @@
   var scrollLocks = 0;
   function lockScroll() {
     if (scrollLocks++ === 0) {
-
       root.style.setProperty('--sbw', Math.max(0, window.innerWidth - root.clientWidth) + 'px');
       root.classList.add('is-locked');
       body.classList.add('is-locked');
@@ -22,22 +21,16 @@
     }
   }
 
-  (function loader() {
-    var el = document.querySelector('.loader');
-
-    if (!el) { root.classList.add('is-ready'); return; }
+  (function ready() {
     var done = false;
-    function hide() {
+    function go() {
       if (done) return;
       done = true;
       root.classList.add('is-ready');
-      el.classList.add('is-done');
-      setTimeout(function () { el.remove(); }, 700);
     }
-
-    function soon() { requestAnimationFrame(function () { requestAnimationFrame(hide); }); }
+    function soon() { requestAnimationFrame(function () { requestAnimationFrame(go); }); }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon); else soon();
-    setTimeout(hide, 600);
+    setTimeout(go, 600);
   })();
 
   (function lazyPictures() {
@@ -63,7 +56,7 @@
 
   var header = document.querySelector('[data-header]');
   var toTop = document.querySelector('[data-to-top]');
-  var darkZones = Array.prototype.slice.call(document.querySelectorAll('[data-theme="dark"]'));
+  var darkZones = [].slice.call(document.querySelectorAll('[data-theme="dark"]'));
 
   function onScroll() {
     var y = window.scrollY || window.pageYOffset;
@@ -71,7 +64,6 @@
 
     if (toTop) {
       toTop.classList.toggle('is-visible', y > 600);
-
       var r = toTop.getBoundingClientRect();
       var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       var onDark = darkZones.some(function (z) {
@@ -94,7 +86,6 @@
     toTop.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
       var target = document.querySelector('.brand') || body;
-
       setTimeout(function () { target.focus({ preventScroll: true }); }, reduceMotion.matches ? 0 : 600);
     });
   }
@@ -107,7 +98,7 @@
     var closeTimer;
 
     function focusables() {
-      return Array.prototype.slice.call(menu.querySelectorAll('a[href]')).concat(burger);
+      return [].slice.call(menu.querySelectorAll('a[href]')).concat(burger);
     }
 
     function open() {
@@ -115,7 +106,6 @@
       isOpen = true;
       clearTimeout(closeTimer);
       menu.hidden = false;
-
       void menu.offsetWidth;
       menu.classList.add('is-open');
       header.classList.add('is-menu-open');
@@ -146,7 +136,6 @@
       if (!isOpen) return;
       if (e.key === 'Escape') { e.preventDefault(); close(true); return; }
       if (e.key === 'Tab') {
-
         var f = focusables();
         var first = f[0], last = f[f.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -194,7 +183,6 @@
         if (!entry.isIntersecting || el.classList.contains('is-visible')) return;
         var i = parents.indexOf(el.parentElement);
         if (i < 0) { parents.push(el.parentElement); counts.push(0); i = parents.length - 1; }
-
         if (!el.parentElement.closest('.reveal-stagger')) el.style.setProperty('--k', Math.min(counts[i]++, 5));
         el.classList.add('is-visible');
       });
@@ -213,7 +201,7 @@
     var next = document.querySelector('[data-gallery-next]');
     var bar = document.querySelector('[data-gallery-progress]');
     var counter = document.querySelector('[data-gallery-current]');
-    var items = Array.prototype.slice.call(vp.querySelectorAll('.gallery__item'));
+    var items = [].slice.call(vp.querySelectorAll('.gallery__item'));
     var behavior = function () { return reduceMotion.matches ? 'auto' : 'smooth'; };
 
     function maxScroll() { return vp.scrollWidth - vp.clientWidth; }
@@ -229,7 +217,6 @@
       if (prev) prev.disabled = vp.scrollLeft <= 2;
       if (next) next.disabled = vp.scrollLeft >= max - 2;
       if (counter) {
-
         var pad = parseFloat(getComputedStyle(vp).paddingLeft) || 0;
         var idx = 0;
         if (vp.scrollLeft >= max - 2) idx = items.length - 1;
@@ -268,20 +255,20 @@
       else if (e.key === 'End') { e.preventDefault(); vp.scrollTo({ left: maxScroll(), behavior: behavior() }); }
     });
 
-    var wheelTarget = null, wheelRaf = null;
-    function animateWheel() {
-      if (wheelTarget === null) { wheelRaf = null; return; }
+    var glideTo = null, glideRaf = null;
+    function glide() {
+      if (glideTo === null) { glideRaf = null; return; }
       var cur = vp.scrollLeft;
-      var diff = wheelTarget - cur;
-      if (Math.abs(diff) < 0.6) { vp.scrollLeft = wheelTarget; wheelTarget = null; wheelRaf = null; return; }
+      var diff = glideTo - cur;
+      if (Math.abs(diff) < 0.6) { vp.scrollLeft = glideTo; glideTo = null; glideRaf = null; return; }
       vp.scrollLeft = cur + diff * 0.18;
-      wheelRaf = requestAnimationFrame(animateWheel);
+      glideRaf = requestAnimationFrame(glide);
     }
 
     var drag = null;
     vp.addEventListener('pointerdown', function (e) {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      wheelTarget = null;
+      glideTo = null;
       drag = { x: e.clientX, left: vp.scrollLeft, moved: false, id: e.pointerId, lastX: e.clientX, lastT: performance.now(), v: 0 };
     });
     vp.addEventListener('pointermove', function (e) {
@@ -290,7 +277,7 @@
       if (!drag.moved && Math.abs(dx) > 5) {
         drag.moved = true;
         vp.classList.add('is-dragging');
-        try { vp.setPointerCapture(e.pointerId); } catch (err) {  }
+        try { vp.setPointerCapture(e.pointerId); } catch (err) {}
       }
       if (drag.moved) {
         var now = performance.now();
@@ -306,13 +293,11 @@
       drag = null;
       vp.classList.remove('is-dragging');
       if (wasMoved) {
-
         vp.addEventListener('click', swallow, { capture: true, once: true });
         setTimeout(function () { vp.removeEventListener('click', swallow, true); }, 50);
-
         if (!reduceMotion.matches && Math.abs(v) > 0.2) {
-          wheelTarget = Math.max(0, Math.min(maxScroll(), vp.scrollLeft - v * 160));
-          if (!wheelRaf) wheelRaf = requestAnimationFrame(animateWheel);
+          glideTo = Math.max(0, Math.min(maxScroll(), vp.scrollLeft - v * 160));
+          if (!glideRaf) glideRaf = requestAnimationFrame(glide);
         }
       }
     }
@@ -335,7 +320,7 @@
     var img = dlg.querySelector('[data-lightbox-img]');
     var cur = dlg.querySelector('[data-lightbox-current]');
     var total = dlg.querySelector('[data-lightbox-total]');
-    var triggers = Array.prototype.slice.call(vp.querySelectorAll('.gallery__open'));
+    var triggers = [].slice.call(vp.querySelectorAll('.gallery__open'));
     var sources = triggers.map(function (t) {
       var i = t.querySelector('img');
       return { src: i.getAttribute('src') || i.getAttribute('data-src'), alt: i.getAttribute('alt'), w: i.getAttribute('width'), h: i.getAttribute('height') };
@@ -436,7 +421,6 @@
       clearTimeout(closeTimer);
       dlg.classList.remove('is-closing');
       unlockScroll();
-
       var target = opener && opener.offsetParent ? opener : document.querySelector('[data-burger]');
       if (target && target.offsetParent) target.focus({ preventScroll: true });
     });
@@ -464,7 +448,7 @@
       return `
 <dialog class="booking" id="rezerwacja" aria-labelledby="rez-tytul" data-theme="dark" data-booking>
   <button class="btn btn--icon btn--on-dark booking__close" type="button" aria-label="Zamknij kartę rezerwacji" data-booking-close>
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
   </button>
 
   <div class="booking__scroll">
@@ -478,7 +462,7 @@
 
       <div class="booking__side">
         <div class="booking__need">
-          <svg class="booking__alert" viewBox="0 0 60 60" width="60" height="60" aria-hidden="true" focusable="false"><path d="M31,7 C 45,6 55,17 54,31 C 53,45 42,55 28,54 C 15,53 6,43 7,29 C 8,17 18,8 33,8"/><path d="M30,16 C 30.6,23 29.4,29 30.4,36"/><path d="M30.2,44.2 L 30.6,44.9"/></svg>
+          <svg class="booking__alert" viewBox="0 0 60 60" width="60" height="60" aria-hidden="true"><path d="M31,7 C 45,6 55,17 54,31 C 53,45 42,55 28,54 C 15,53 6,43 7,29 C 8,17 18,8 33,8"/><path d="M30,16 C 30.6,23 29.4,29 30.4,36"/><path d="M30.2,44.2 L 30.6,44.9"/></svg>
           <div>
             <h3 class="booking__need-title">Przy rezerwacji podaj:</h3>
             <ul>
@@ -489,7 +473,7 @@
           </div>
         </div>
         <p class="booking__info">
-          <svg class="booking__info-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 10.8v5.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.1" fill="currentColor"/></svg>
+          <svg class="booking__info-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 10.8v5.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.1" fill="currentColor"/></svg>
           <span>Większe przyjęcie, urodziny albo spotkanie towarzyskie? <a class="link-u booking__more" href="uslugi.html">Zobacz imprezy okolicznościowe →</a></span>
         </p>
       </div>
@@ -556,7 +540,6 @@
     if (!rows.length) return;
     function swallow(e) { e.stopPropagation(); e.preventDefault(); }
     rows.forEach(function (ul) {
-
       var drag = null;
       ul.addEventListener('pointerdown', function (e) {
         if (e.pointerType !== 'mouse' || e.button !== 0) return;
@@ -568,7 +551,7 @@
         if (!drag.moved && Math.abs(dx) > 5) {
           drag.moved = true;
           ul.classList.add('is-dragging');
-          try { ul.setPointerCapture(e.pointerId); } catch (err) {  }
+          try { ul.setPointerCapture(e.pointerId); } catch (err) {}
         }
         if (drag.moved) ul.scrollLeft = drag.left - dx;
       });
@@ -690,7 +673,6 @@
     if (!frames.length) return;
     function load(f) { if (f.hasAttribute('data-src')) { f.src = f.getAttribute('data-src'); f.removeAttribute('data-src'); } }
     if (!('IntersectionObserver' in window)) { frames.forEach(load); return; }
-
     var early = frames.filter(function (f) { return f.getAttribute('data-load') === 'idle'; });
     if (early.length) {
       var go = function () { early.forEach(load); };
