@@ -635,40 +635,11 @@ body.is-locked .to-top { opacity: 0; visibility: hidden; }
   .js .occasions__head > * { opacity: 1; translate: none; }
 }
 
-.occasions__info { display: grid; gap: clamp(2.2rem, 5vw, 3rem); margin-top: clamp(2.6rem, 5vw, 4rem); }
+.occasions__info { margin-top: clamp(2.6rem, 5vw, 4rem); }
 .occasions__info .occasions__more { width: 100%; margin: 0 auto; }
-@media (min-width: 900px) {
-  .occasions__info { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: clamp(2.5rem, 5vw, 4.5rem); align-items: center; }
-  .occasions__info .occasions__more { margin: 0; text-align: left; }
-  .occasions__info .occasions__more .signature { margin-left: 0; }
-}
-
-.call {
-  --cp: clamp(1.4rem, 3.4vw, 2.6rem);
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  padding: var(--cp) var(--cp) 0;
-  border: 1px solid var(--c-line-light);
-  color: var(--c-cream);
-}
-.call__inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; }
-.call__title { max-width: 21em; font: inherit; font-weight: 600; color: var(--c-muted-light); text-wrap: balance; }
-.call__number {
-  margin-top: .7rem;
-  font-family: var(--f-head);
-  font-size: clamp(2.4rem, 10vw, 3.4rem);
-  line-height: 1;
-  letter-spacing: -.02em;
-  white-space: nowrap;
-  font-variant-numeric: lining-nums;
-}
-@media (min-width: 900px) { .call__number { font-size: clamp(2.6rem, 1rem + 2.8vw, 4rem); } }
-.call__btn { margin-top: 1.4rem; }
-.call__info { margin-top: 1.2rem; color: var(--c-muted-light); }
-.call__info a { font-weight: 600; color: var(--c-cream); overflow-wrap: anywhere; }
-.deco.call__art { position: static; align-self: flex-end; width: min(46%, 220px); margin: .4rem calc(var(--cp) * -.3) -2px 0; }
+.occasions__contact { color: var(--c-muted-light); }
+.occasions__contact a { display: inline; font-weight: 600; color: var(--c-cream); overflow-wrap: anywhere; }
+.occasions__tel { font-family: var(--f-head); font-weight: 400; font-size: 1.35em; white-space: nowrap; font-variant-numeric: lining-nums; }
 
 .deco {
   position: absolute;
