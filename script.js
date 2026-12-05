@@ -193,6 +193,21 @@
     items.forEach(function (el) { show.observe(el); hide.observe(el); });
   })();
 
+  (function sameHeight() {
+    var band = document.querySelector('.band'), gal = document.querySelector('.gallery');
+    if (!band || !gal) return;
+    var wide = window.matchMedia('(min-width: 900px)');
+    function sync() {
+      band.style.minHeight = gal.style.minHeight = '';
+      if (!wide.matches) return;
+      band.style.minHeight = gal.style.minHeight = Math.max(band.offsetHeight, gal.offsetHeight) + 'px';
+    }
+    window.addEventListener('resize', sync);
+    window.addEventListener('load', sync);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
+    sync();
+  })();
+
   var gallery = document.querySelector('[data-gallery]');
   if (gallery) initGallery(gallery);
 
