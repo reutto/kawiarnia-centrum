@@ -28,7 +28,7 @@
 
   <link rel="preload" href="fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/young-serif-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261205j">
+  <link rel="stylesheet" href="style.css?v=20261205k">
 
   <script>
     document.documentElement.classList.add('js');
@@ -46,7 +46,7 @@
     "image": [
       "https://twoja-domena.pl/images/hero.jpg",
       "https://twoja-domena.pl/images/historia.jpg",
-      "https://twoja-domena.pl/images/lokal.jpg",
+      "https://twoja-domena.pl/images/historia-dzis.jpg",
       "https://twoja-domena.pl/images/przyjecie-sala.jpg",
       "https://twoja-domena.pl/images/galeria-ogrodek.jpg"
     ],
@@ -247,23 +247,38 @@
     <section class="section history" id="historia" aria-labelledby="historia-tytul">
       <svg class="deco scribble reveal scribble--history" viewBox="0 0 110 90" width="110" height="90" aria-hidden="true"><path d="M54,46 C 60,46 62,38 56,36 C 46,32 42,46 50,52 C 62,60 77,48 72,34 C 68,18 44,16 34,30 C 22,46 32,70 56,72 C 80,74 98,60 105,41"/></svg>
       <div class="container history__grid">
-        <figure class="history__media reveal">
-          <div class="media media--4x3">
-            <picture><source type="image/webp" data-srcset="images/lokal-480.webp 480w, images/lokal-670.webp 670w" sizes="(min-width: 900px) 40vw, 100vw"><img class="fade-img" data-src="images/lokal.jpg" width="670" height="838"
-                 alt="Ogródek kawiarni pod parasolami, wśród kwiatów, przy budynku Czworoboku"
-                 loading="lazy" decoding="async"></picture><noscript><picture><source type="image/webp" srcset="images/lokal-480.webp 480w, images/lokal-670.webp 670w" sizes="(min-width: 900px) 40vw, 100vw"><img class="fade-img" src="images/lokal.jpg" width="670" height="838"
-                 alt="Ogródek kawiarni pod parasolami, wśród kwiatów, przy budynku Czworoboku"
-                 loading="lazy" decoding="async"></picture></noscript>
+        <div class="history__text">
+          <div class="history__head reveal">
+            <h2 class="h2" id="historia-tytul">Historia</h2>
+            <p class="lead">Oto odrobina historii zabytkowego budynku Czworoboku, w&nbsp;którym mieści się nasza kawiarnia – zlokalizowana na zachodniej ścianie Czworoboku. Zapraszamy do lektury:</p>
           </div>
-        </figure>
-
-        <div class="history__text reveal-stagger">
-          <h2 class="h2 reveal" id="historia-tytul">Historia</h2>
-          <div class="prose">
-            <p>Kawiarnia mieści się w&nbsp;XVIII-wiecznych jatkach budynku „Czworoboku”.</p>
-            <p>Czas oczekiwania na pewno umili Ci poznanie historii naszego włodawskiego rynku i&nbsp;samego „Czworoboku”, zapisanej na naszych ścianach i&nbsp;fotografiach.</p>
+          <figure class="history__quote reveal">
+            <blockquote class="prose">
+              <p>(…) Po 1766 roku w&nbsp;związku z&nbsp;regulacją miasta zainicjowaną przez Jerzego Fleminga, a&nbsp;kontynuowaną przez Czartoryskich, przystąpiono do budowy zespołu kramów i&nbsp;jatek murowanych. Mimo wielokrotnej przebudowy w&nbsp;ciągu XIX i&nbsp;XX wieku, zachowały pierwotny charakter. Zbudowane na planie kwadratu, tworzą wewnętrzny dziedziniec, na który prowadzą dwie bramy, ustawione na osi wschód–zachód.</p>
+              <p>Czworobok przez Żydów nazywany był bromem. Na dziedzińcu, do którego prowadziły z&nbsp;obu stron bramy mieściły się na piętrze mieszkania. Do dziś można zobaczyć jedną „kuczkę”, która ostała się po mieszkańcach żydowskich. Nad zachodnim wejściem do dziedzińca u&nbsp;szczytu wznosi się pomnik jeźdźca bez głowy. Starzy ludzie mawiali, że był to pomnik okrutnego dręczyciela Żydów – Bohdana Chmielnickiego.</p>
+              <p>(…) Wokół całej zabudowy mieściło się wiele murowanych jatek żydowskich. Po stronie północnej znajdowały się sklepy z&nbsp;wyrobami żelaznymi, od zachodu mieściły się sklepy z&nbsp;odzieżą i&nbsp;galanterią zarówno dla ludności miejskiej jak i&nbsp;wiejskiej. Po stronie południowej znajdowały się sklepy z&nbsp;żywnością, a&nbsp;po stronie wschodniej sklepy włókiennicze. Czworobok był pewnego rodzaju centrum handlowym.</p>
+              <p>Na Rynku po stronie zachodniej znajdowała się miejska pompa, z&nbsp;której mieszkańcy sąsiadujących uliczek czerpali wodę. Przybywali tu także chłopi, którzy przyjeżdżali na czwartkowe targi i&nbsp;przy pompie poili swoje konie. Naprzeciwko tych sklepów po drugiej stronie konkurowały sklepy z&nbsp;wyrobami skórzanymi i&nbsp;meblowymi. W&nbsp;domu pewnej wdowy żydowskiej o&nbsp;imieniu Chaja pod osłoną nocy sprzedawano nielegalnie wódkę, w&nbsp;którą zaopatrywali się mieszkańcy miasteczka. Naprzeciwko od strony zachodniej znajdował się lokal „Poalej-Syjon Lewicy”, tuż obok lokal „Makabi”. Trochę dalej na lewo w&nbsp;domu Motla Dabelesa mieścił się lokal syjonistów, a&nbsp;w&nbsp;pobliskiej uliczce hebrajska szkoła „Tarbut”. Organizacje żydowskie szczególnie rozwijały się pod wpływem nowych prądów syjonistycznych i&nbsp;funkcjonowały w&nbsp;okresie międzywojennym.</p>
+              <p>Po stronie południowej naprzeciwko Czworoboku znajdowała się restauracja Grinszpana, odwiedzana przez chłopów i&nbsp;kupców żydowskich, którzy przy zakąsce i&nbsp;wódce ubijali targu (…).</p>
+            </blockquote>
+            <figcaption class="history__author">Tekst: Agnieszka Ignatiuk</figcaption>
+          </figure>
+          <p class="history__outro prose reveal">Jeśli zechcecie zgłębić całość tej historii Rynku włodawskiego, serdecznie zapraszamy do nas. Wypisaliśmy ją dla Was na naszych zabytkowych murach w&nbsp;naszej Kawiarni.</p>
+        </div>
+        <div class="history__photos">
+          <div class="history__pair">
+            <figure class="history__photo reveal">
+              <div class="media" style="--r: 1.4238"><picture><source type="image/webp" data-srcset="images/historia-dawniej-640.webp 640w, images/historia-dawniej-960.webp 960w, images/historia-dawniej-1280.webp 1280w" sizes="(min-width: 1200px) 480px, (min-width: 900px) 40vw, (min-width: 600px) 46vw, 100vw"><img class="fade-img" data-src="images/historia-dawniej.jpg" width="1280" height="899" alt="Dawna fotografia Czworoboku – brama z ozdobnym szczytem między jatkami, przed sklepami stragany z towarem" loading="lazy" decoding="async"></picture><noscript><picture><source type="image/webp" srcset="images/historia-dawniej-640.webp 640w, images/historia-dawniej-960.webp 960w, images/historia-dawniej-1280.webp 1280w" sizes="(min-width: 1200px) 480px, (min-width: 900px) 40vw, (min-width: 600px) 46vw, 100vw"><img class="fade-img" src="images/historia-dawniej.jpg" width="1280" height="899" alt="Dawna fotografia Czworoboku – brama z ozdobnym szczytem między jatkami, przed sklepami stragany z towarem" loading="lazy" decoding="async"></picture></noscript></div>
+              <figcaption class="label history__caption">Czworobok dawniej</figcaption>
+            </figure>
+            <figure class="history__photo reveal">
+              <div class="media" style="--r: 1.3251"><picture><source type="image/webp" data-srcset="images/historia-panorama-640.webp 640w, images/historia-panorama-960.webp 960w, images/historia-panorama-1280.webp 1280w" sizes="(min-width: 1200px) 480px, (min-width: 900px) 40vw, 100vw"><img class="fade-img" data-src="images/historia-panorama.jpg" width="1280" height="966" alt="Dawna fotografia Włodawy – dachy Czworoboku i sąsiednich domów, w oddali cerkiew" loading="lazy" decoding="async"></picture><noscript><picture><source type="image/webp" srcset="images/historia-panorama-640.webp 640w, images/historia-panorama-960.webp 960w, images/historia-panorama-1280.webp 1280w" sizes="(min-width: 1200px) 480px, (min-width: 900px) 40vw, 100vw"><img class="fade-img" src="images/historia-panorama.jpg" width="1280" height="966" alt="Dawna fotografia Włodawy – dachy Czworoboku i sąsiednich domów, w oddali cerkiew" loading="lazy" decoding="async"></picture></noscript></div>
+              <figcaption class="label history__caption">Dawna Włodawa</figcaption>
+            </figure>
           </div>
-
+          <figure class="history__photo history__photo--wide reveal">
+            <div class="media" style="--r: 1.3333"><picture><source type="image/webp" data-srcset="images/historia-dzis-640.webp 640w, images/historia-dzis-960.webp 960w, images/historia-dzis-1280.webp 1280w" sizes="(min-width: 1200px) 480px, (min-width: 900px) 40vw, (min-width: 600px) 46vw, 100vw"><img class="fade-img" data-src="images/historia-dzis.jpg" width="1280" height="960" alt="Czworobok dziś – żółta fasada z bramą, ogródek kawiarni pod parasolami i fontanna na rynku" loading="lazy" decoding="async"></picture><noscript><picture><source type="image/webp" srcset="images/historia-dzis-640.webp 640w, images/historia-dzis-960.webp 960w, images/historia-dzis-1280.webp 1280w" sizes="(min-width: 1200px) 480px, (min-width: 900px) 40vw, (min-width: 600px) 46vw, 100vw"><img class="fade-img" src="images/historia-dzis.jpg" width="1280" height="960" alt="Czworobok dziś – żółta fasada z bramą, ogródek kawiarni pod parasolami i fontanna na rynku" loading="lazy" decoding="async"></picture></noscript></div>
+            <figcaption class="label history__caption">Czworobok dziś</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -308,14 +323,14 @@
           <p>Rozejrzyj się po wnętrzu, zanim nas odwiedzisz.</p>
         </div>
         <div class="tour__frame reveal">
-          <iframe data-load="idle" data-src="https://www.google.com/maps/embed?pb=!4v1763560000000!6m8!1m7!1sCIHM0ogKEICAgIDLpvOMeA!2m2!1d51.5442599!2d23.5547921!3f272.91!4f-34.15!5f0.78"
+          <iframe data-load="idle" data-src="https://www.google.com/maps/embed?pb=!4v1763560000000!6m8!1m7!1sCIHM0ogKEICAgIDLpvPs1QE!2m2!1d51.5442599!2d23.5547921!3f272.91!4f-34.15!5f0.78"
                   title="Wirtualny spacer po wnętrzu Kawiarni Centrum – Google Street View"
                   allow="accelerometer; gyroscope; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          <noscript><iframe src="https://www.google.com/maps/embed?pb=!4v1763560000000!6m8!1m7!1sCIHM0ogKEICAgIDLpvOMeA!2m2!1d51.5442599!2d23.5547921!3f272.91!4f-34.15!5f0.78"
+          <noscript><iframe src="https://www.google.com/maps/embed?pb=!4v1763560000000!6m8!1m7!1sCIHM0ogKEICAgIDLpvPs1QE!2m2!1d51.5442599!2d23.5547921!3f272.91!4f-34.15!5f0.78"
                   title="Wirtualny spacer po wnętrzu Kawiarni Centrum – Google Street View"
                   loading="lazy" allow="accelerometer; gyroscope; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe></noscript>
         </div>
-        <a class="link-u tour__link reveal" href="https://www.google.pl/maps/place/Kawiarnia+Centrum+-+Cafe+%26+Lunch+w+Czworoboku/@51.5442599,23.5547921,3a,75y,272.91h,55.85t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDLpvOMeA!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs%2FAM4Q-U_8Lt4Ymc82uQoaAxRW0sTloRAIss89X0sBAtGr_Y-RK0jLcof9AYLI5T5ZttjaRHthg-5-9M75pVK8JqxnNw3uQSIpbvRnGTG95CZx0whG3PE7sarHHfBYJO93QGs5at727OI%3Dw900-h600-k-no-pi34.14979426113128-ya71.9885724563942-ro0-fo100!7i10000!8i5000!4m9!3m8!1s0x4723dcf04333e977:0xe857ac23a67e0a0b!8m2!3d51.5442375!4d23.554745!10e5!14m1!1BCgIgARICCAI!16s%2Fg%2F11bxdtvh2h?entry=ttu&amp;g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Otwórz spacer w&nbsp;Mapach Google<span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>
+        <a class="link-u tour__link reveal" href="https://www.google.pl/maps/place/Kawiarnia+Centrum+-+Cafe+%26+Lunch+w+Czworoboku/@51.5442599,23.5547921,3a,75y,272.91h,55.85t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDLpvPs1QE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs%2FAM4Q-U_8Lt4Ymc82uQoaAxRW0sTloRAIss89X0sBAtGr_Y-RK0jLcof9AYLI5T5ZttjaRHthg-5-9M75pVK8JqxnNw3uQSIpbvRnGTG95CZx0whG3PE7sarHHfBYJO93QGs5at727OI%3Dw900-h600-k-no-pi34.14979426113128-ya71.9885724563942-ro0-fo100!7i10000!8i5000!4m9!3m8!1s0x4723dcf04333e977:0xe857ac23a67e0a0b!8m2!3d51.5442375!4d23.554745!10e5!14m1!1BCgIgARICCAI!16s%2Fg%2F11bxdtvh2h?entry=ttu&amp;g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Otwórz spacer w&nbsp;Mapach Google<span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>
       </div>
     </section>
 
