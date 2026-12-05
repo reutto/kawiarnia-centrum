@@ -1094,6 +1094,8 @@ body.is-locked .to-top { opacity: 0; visibility: hidden; }
   border: 1px solid var(--c-line-light);
   color: var(--c-cream);
 }
+.dish__photo { aspect-ratio: 4 / 3; overflow: hidden; background: rgba(244, 239, 230, .07); border-bottom: 1px solid var(--c-line-light); }
+.dish__photo img { width: 100%; height: 100%; object-fit: cover; }
 .dish__body {
   flex: 1;
   display: flex;
