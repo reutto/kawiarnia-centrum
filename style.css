@@ -639,6 +639,7 @@ body.is-locked .to-top { opacity: 0; visibility: hidden; }
 .occasions__info .occasions__more { width: 100%; margin: 0 auto; }
 .occasions__contact { color: var(--c-muted-light); }
 .occasions__contact a { display: inline; font-weight: 600; color: var(--c-cream); overflow-wrap: anywhere; }
+.deco.occasions__art { position: static; display: block; width: min(56%, 240px); margin: clamp(1.6rem, 3.4vw, 2.4rem) auto calc(-1 * var(--section-y) - 2px); }
 .occasions__tel { font-family: var(--f-head); font-weight: 400; font-size: 1.35em; white-space: nowrap; font-variant-numeric: lining-nums; }
 
 .deco {
